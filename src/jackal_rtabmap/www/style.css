@@ -1,0 +1,788 @@
+/* ==============================================================================
+   Clearpath Jackal J100 • Editorial Human-Design System ("Momento" Inspired)
+   Ultra-Clean Studio Light Aesthetic • Bold Typography • Solid High-Contrast Accents
+   ============================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  /* Studio Light Canvas */
+  --bg-app: #F5F5F7;          /* Crisp Studio Off-White */
+  --bg-card: #FFFFFF;         /* Pure Studio White */
+  --bg-card-alt: #F0F0F3;     /* Subtle Card Inset */
+  --bg-subtle: #FAFAFC;
+
+  /* Borders & Editorial Grid Lines */
+  --border-line: #E5E5E9;     /* Thin Editorial Hairline */
+  --border-dark: #111111;     /* Solid Black Border */
+
+  /* High-Contrast Solid Action Colors */
+  --color-black: #000000;
+  --color-black-hover: #1F1F1F;
+  --color-orange: #FF5500;    /* Solid Momento Tangerine Orange */
+  --color-orange-hover: #E04B00;
+  --color-orange-subtle: #FFF2EB;
+  --color-red: #E11D48;       /* Solid Signal Red */
+  --color-red-hover: #BE123C;
+  --color-green: #059669;     /* Solid Forest Green */
+  --color-green-subtle: #ECFDF5;
+  --color-blue: #2563EB;
+
+  /* Typography */
+  --text-black: #000000;
+  --text-dark: #111111;
+  --text-body: #333333;
+  --text-muted: #777777;
+  --text-light: #999999;
+
+  --font-hero: 'Space Grotesk', -apple-system, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Geometry */
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 16px 24px;
+  gap: 16px;
+  max-width: 1720px;
+  margin: 0 auto;
+}
+
+/* ==============================================================================
+   1. Editorial Top Navbar
+   ============================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  padding: 14px 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-meta-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  font-family: var(--font-mono);
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-logo {
+  font-family: var(--font-hero);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-black);
+  text-decoration: none;
+}
+
+.brand-dot {
+  color: var(--color-orange);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+  letter-spacing: 0.2px;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-card);
+  color: var(--text-dark);
+}
+
+.pill-success {
+  background-color: var(--color-green-subtle);
+  color: var(--color-green);
+  border-color: #A7F3D0;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-green);
+}
+
+.pill-orange {
+  background-color: var(--color-orange-subtle);
+  color: var(--color-orange);
+  border-color: #FED7AA;
+}
+
+.pill-black {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+  border-color: var(--color-black);
+}
+
+/* ==============================================================================
+   2. Editorial Headline & Quick Status Strip
+   ============================================================================== */
+.hero-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 4px 6px;
+}
+
+.hero-title-group h1 {
+  font-family: var(--font-hero);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  color: var(--text-black);
+  line-height: 1.1;
+}
+
+.hero-title-group h1 span.accent {
+  color: var(--color-orange);
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.stat-box .stat-num {
+  font-family: var(--font-hero);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-black);
+  line-height: 1;
+}
+
+.stat-box .stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ==============================================================================
+   3. Main 2-Column Grid Layout
+   ============================================================================== */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  flex: 1;
+}
+
+@media (max-width: 1080px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==============================================================================
+   4. Card Styling (Clean Pure White with Crisp 1px Borders)
+   ============================================================================== */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title h2 {
+  font-family: var(--font-hero);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-black);
+}
+
+.card-title svg {
+  color: var(--text-muted);
+}
+
+/* ==============================================================================
+   5. Live Optical Stream Card
+   ============================================================================== */
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-card-alt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-hud {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.hud-pill {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-line);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* ==============================================================================
+   6. 3D Semantic Landmarks Table
+   ============================================================================== */
+.table-container {
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: var(--bg-card-alt);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-line);
+  color: var(--text-dark);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover {
+  background-color: var(--bg-subtle);
+}
+
+.table-placeholder td {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px;
+  font-style: italic;
+}
+
+/* ==============================================================================
+   7. Slope & Inclinometer Instrument
+   ============================================================================== */
+.slope-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gauge-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.metric-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tile {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tile-primary {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.tile-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tile-val-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tile-value {
+  font-family: var(--font-hero);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-black);
+}
+
+.progress-track {
+  height: 6px;
+  background-color: var(--border-line);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--color-orange);
+  transition: width 0.2s, background-color 0.2s;
+}
+
+/* ==============================================================================
+   8. Odometry & Waypoint Dispatch
+   ============================================================================== */
+.mission-status-box {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  color: var(--text-black);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.telemetry-card {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.t-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.t-val {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-black);
+  margin-top: 2px;
+}
+
+.goal-input-section {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-subtitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.goal-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.input-group label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.input-group input {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sm);
+  color: var(--text-black);
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--color-black);
+}
+
+/* ==============================================================================
+   9. Remote Cockpit & Solid Buttons (Momento Editorial Palette)
+   ============================================================================== */
+.speed-selector {
+  display: flex;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 3px;
+}
+
+.speed-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speed-btn:hover {
+  color: var(--text-black);
+}
+
+.speed-btn.active {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+}
+
+.teleop-controls {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 4px;
+}
+
+.dpad-btn {
+  width: 44px;
+  height: 44px;
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  color: var(--text-black);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: all 0.1s ease;
+}
+
+.dpad-btn .arrow {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.dpad-btn .key-hint {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.dpad-btn:hover {
+  background-color: #E8E8EC;
+}
+
+.dpad-btn:active, .dpad-btn.active {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+  border-color: var(--color-black);
+  transform: translateY(1px);
+}
+
+.dpad-btn:active .key-hint, .dpad-btn.active .key-hint {
+  color: #CCCCCC;
+}
+
+.btn-center-stop {
+  background-color: #FEE2E2;
+  border-color: #FECACA;
+  color: var(--color-red);
+}
+
+.btn-center-stop:hover {
+  background-color: #FECDD3;
+}
+
+.btn-center-stop:active, .btn-center-stop.active {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+}
+
+.command-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* SOLID ACTION BUTTONS (Clean Solid Colors) */
+.btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Solid Tangerine Orange Button */
+.btn-warning {
+  background-color: var(--color-orange);
+  color: #FFFFFF;
+  border-color: var(--color-orange);
+}
+
+.btn-warning:hover {
+  background-color: var(--color-orange-hover);
+  border-color: var(--color-orange-hover);
+}
+
+/* Solid Jet Black Button */
+.btn-primary {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+  border-color: var(--color-black);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-black-hover);
+}
+
+.btn-secondary {
+  background-color: #27272A;
+  color: #FFFFFF;
+  border-color: #27272A;
+}
+
+.btn-secondary:hover {
+  background-color: #18181B;
+}
+
+.btn-navy {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+  border-color: var(--color-black);
+}
+
+.btn-navy:hover {
+  background-color: var(--color-black-hover);
+}
+
+/* Solid Signal Red Button */
+.btn-danger {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  border-color: var(--color-red);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-red-hover);
+}
+
+/* ==============================================================================
+   10. Editorial Footer Ribbon
+   ============================================================================== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  padding: 12px 24px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-subtle);
+}
+
+.footer-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-badge {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.8rem;
+}
+
+#footer-uptime {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-black);
+}
